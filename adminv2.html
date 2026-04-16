@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ADMIN PANEL | UNBANNED WA BY FARHAN</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0a0e1a;
+      font-family: 'Inter', 'Poppins', monospace;
+      padding: 1.5rem;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .admin-card {
+      background: #111827;
+      border-radius: 1.5rem;
+      padding: 1.8rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid #00ffaa;
+      box-shadow: 0 0 20px rgba(0,255,170,0.1);
+    }
+    h2 { color: #00ffaa; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+    h3 { color: #ffcc00; margin: 1rem 0 0.8rem 0; display: flex; align-items: center; gap: 0.5rem; }
+    .api-status {
+      background: #1f3a3a;
+      padding: 0.8rem;
+      border-radius: 1rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: #0f0;
+      font-weight: bold;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(0,255,0,0.2); }
+      100% { box-shadow: 0 0 0 5px rgba(0,255,0,0); }
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #1e293b;
+      border-radius: 1rem;
+      overflow: hidden;
+      margin: 1rem 0;
+    }
+    th, td { padding: 0.8rem; text-align: left; border-bottom: 1px solid #334155; color: white; }
+    th { background: #0f172a; color: #00ffaa; }
+    .menu-item {
+      background: #1e293b;
+      padding: 1rem;
+      border-radius: 1rem;
+      margin-bottom: 1rem;
+    }
+    label { color: #00ffaa; display: block; margin: 0.5rem 0 0.2rem 0; font-size: 0.85rem; }
+    input {
+      width: 100%;
+      padding: 0.8rem;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 0.8rem;
+      color: white;
+      font-size: 0.9rem;
+    }
+    button {
+      background: linear-gradient(95deg, #00aa66, #00cc88);
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 2rem;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 1rem;
+      margin-right: 0.5rem;
+    }
+    button.danger { background: #ff4444; }
+    .delete-btn { background: #ff4444; padding: 0.3rem 0.8rem; font-size: 0.8rem; margin: 0; }
+    .success-msg {
+      background: #00aa66;
+      text-align: center;
+      padding: 0.8rem;
+      border-radius: 0.8rem;
+      margin-top: 1rem;
+      display: none;
+    }
+    hr { border-color: #334155; margin: 1.2rem 0; }
+    .email-hint {
+      background: #1e293b;
+      padding: 0.5rem;
+      border-radius: 0.5rem;
+      font-size: 0.7rem;
+      color: #aaa;
+      margin-top: 0.3rem;
+    }
+    @media (max-width: 700px) {
+      table, thead, tbody, th, td, tr { display: block; }
+      th { display: none; }
+      td { padding: 0.5rem; border-bottom: none; }
+      td::before { content: attr(data-label); font-weight: bold; color: #00ffaa; display: inline-block; width: 120px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="admin-card">
+    <h2><i class="fas fa-crown"></i> ADMIN PANEL - FARHAN</h2>
+    <div class="api-status">
+      <i class="fas fa-plug"></i> API MENYALA | <i class="fas fa-envelope"></i> GMAIL SUPPORT | <i class="fas fa-cloud-rain"></i> HUJAN AKTIF
+    </div>
+
+    <h3><i class="fas fa-users"></i> DATA BUYER / USER LOGIN</h3>
+    <div id="userTableContainer"></div>
+    <button id="refreshUsersBtn"><i class="fas fa-sync-alt"></i> REFRESH</button>
+    <button id="clearAllUsersBtn" class="danger"><i class="fas fa-trash-alt"></i> HAPUS SEMUA</button>
+
+    <hr>
+
+    <h3><i class="fas fa-envelope"></i> UPDATE 3 METODE UNBANNED (EMAIL)</h3>
+    <div id="menuEditor"></div>
+    <div class="email-hint">
+      <i class="fas fa-info-circle"></i> Email WhatsApp Support resmi: support@whatsapp.com, android@support.whatsapp.com, web@support.whatsapp.com
+    </div>
+    <button id="saveMenuBtn"><i class="fas fa-save"></i> SIMPAN MENU</button>
+
+    <hr>
+
+    <h3><i class="fas fa-chart-line"></i> UPDATE OVERLAY SALURAN</h3>
+    <label>Link Saluran (WhatsApp/Telegram/YouTube)</label>
+    <input type="text" id="channelUrl" placeholder="https://whatsapp.com/channel/...">
+    <label>Teks Tombol</label>
+    <input type="text" id="channelText" placeholder="🔥 JOIN SALURAN RESMI 🔥">
+    <button id="saveChannelBtn"><i class="fas fa-save"></i> SIMPAN OVERLAY</button>
+
+    <div id="successMsg" class="success-msg"><i class="fas fa-check-circle"></i> Berhasil disimpan!</div>
+  </div>
+
+  <div class="admin-card" style="text-align: center; color: #666; font-size: 0.75rem;">
+    <i class="fas fa-bolt"></i> Perubahan akan otomatis update ke user dalam 2 detik <i class="fas fa-bolt"></i>
+  </div>
+</div>
+
+<script>
+  function showSuccess(msg) {
+    const div = document.getElementById('successMsg');
+    div.innerHTML = '<i class="fas fa-check-circle"></i> ' + msg;
+    div.style.display = "block";
+    setTimeout(() => div.style.display = "none", 2000);
+  }
+
+  function renderUsers() {
+    const users = JSON.parse(localStorage.getItem("farhan_all_users") || "[]");
+    const container = document.getElementById('userTableContainer');
+    if (users.length === 0) {
+      container.innerHTML = "<p style='color:#aaa; padding:1rem; text-align:center;'>✨ Belum ada user yang login ✨</p>";
+      return;
+    }
+    let html = `<table><thead><tr><th>No</th><th>Nama</th><th>Nomor WhatsApp</th><th>Waktu Login</th><th>Aksi</th></tr</thead><tbody>`;
+    users.forEach((user, idx) => {
+      html += `<tr>
+        <td data-label="No">${idx+1}</td>
+        <td data-label="Nama">${escapeHtml(user.nama)}</td>
+        <td data-label="Nomor"><a href="https://wa.me/${user.nomor}" target="_blank" style="color:#00ffaa;">${user.nomor}</a></td>
+        <td data-label="Waktu">${user.waktuLogin || user.timestamp || '-'}</td>
+        <td data-label="Aksi"><button class="delete-btn" data-index="${idx}">Hapus</button></td>
+      </tr>`;
+    });
+    html += `</tbody></table>`;
+    container.innerHTML = html;
+    document.querySelectorAll('.delete-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const index = parseInt(btn.getAttribute('data-index'));
+        let usersNow = JSON.parse(localStorage.getItem("farhan_all_users") || "[]");
+        usersNow.splice(index, 1);
+        localStorage.setItem("farhan_all_users", JSON.stringify(usersNow));
+        renderUsers();
+        showSuccess("User berhasil dihapus!");
+      });
+    });
+  }
+
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    });
+  }
+
+  let menuData = [
+    { name: "1. UNBANNED SPAM", email: "support@whatsapp.com" },
+    { name: "2. UNBANNED HARD SPAM", email: "android@support.whatsapp.com" },
+    { name: "3. UNBANNED PERMANEN", email: "web@support.whatsapp.com" }
+  ];
+
+  function loadMenu() {
+    const stored = localStorage.getItem("farhan_unban_menu");
+    if (stored) {
+      try { menuData = JSON.parse(stored); } catch(e) {}
+    }
+    renderMenuEditor();
+  }
+
+  function renderMenuEditor() {
+    const container = document.getElementById('menuEditor');
+    container.innerHTML = '';
+    menuData.forEach((item, idx) => {
+      const div = document.createElement('div');
+      div.className = 'menu-item';
+      div.innerHTML = `
+        <strong style="color:#ffcc00;"><i class="fas fa-tag"></i> Metode ${idx+1}</strong>
+        <label>Nama Tombol</label>
+        <input type="text" id="name_${idx}" value="${escapeHtml(item.name)}">
+        <label>Email WhatsApp Support</label>
+        <input type="email" id="email_${idx}" value="${item.email}">
+      `;
+      container.appendChild(div);
+    });
+  }
+
+  function saveMenu() {
+    const newMenu = [];
+    for (let i = 0; i < 3; i++) {
+      let nameVal = document.getElementById(`name_${i}`).value.trim();
+      let emailVal = document.getElementById(`email_${i}`).value.trim();
+      if (!emailVal) emailVal = "support@whatsapp.com";
+      if (!nameVal) nameVal = `Metode ${i+1}`;
+      newMenu.push({ name: nameVal, email: emailVal });
+    }
+    localStorage.setItem("farhan_unban_menu", JSON.stringify(newMenu));
+    showSuccess("Menu berhasil diupdate! User akan melihat perubahan dalam 2 detik.");
+    loadMenu();
+  }
+
+  function loadChannel() {
+    const stored = localStorage.getItem("farhan_channel");
+    if (stored) {
+      try {
+        const ch = JSON.parse(stored);
+        document.getElementById('channelUrl').value = ch.url || "";
+        document.getElementById('channelText').value = ch.text || "";
+      } catch(e) {}
+    }
+  }
+
+  function saveChannel() {
+    const channelData = {
+      url: document.getElementById('channelUrl').value.trim(),
+      text: document.getElementById('channelText').value.trim() || "📢 JOIN SALURAN RESMI 📢"
+    };
+    localStorage.setItem("farhan_channel", JSON.stringify(channelData));
+    showSuccess("Overlay saluran berhasil diupdate!");
+  }
+
+  document.getElementById('saveMenuBtn').addEventListener('click', saveMenu);
+  document.getElementById('saveChannelBtn').addEventListener('click', saveChannel);
+  document.getElementById('refreshUsersBtn').addEventListener('click', renderUsers);
+  document.getElementById('clearAllUsersBtn').addEventListener('click', () => {
+    if (confirm("⚠️ Hapus SEMUA data user? Tidak bisa dibatalkan!")) {
+      localStorage.setItem("farhan_all_users", "[]");
+      renderUsers();
+      showSuccess("Semua user berhasil dihapus!");
+    }
+  });
+
+  loadMenu();
+  loadChannel();
+  renderUsers();
+</script>
+</body>
+</html>
